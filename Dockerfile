@@ -74,7 +74,8 @@ COPY Backend/BD.sql ./BD.sql
 # Copiamos el archivo de arranque
 COPY despliegue/arranque.cjs ./arranque.cjs
 
-COPY Backend/scripts/sistemas.cjs ./scripts/sistemas.cjs
+# Copiamos el script de administración de Sistemas al contenedor.
+COPY Backend/scripts/sistema.cjs ./scripts/sistemas.cjs
 
 # Ejecutamos con un usuario sin privilegios
 USER node
