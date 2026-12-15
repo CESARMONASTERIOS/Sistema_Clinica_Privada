@@ -1,0 +1,43 @@
+/* En celular cada solicitud se lee como una ficha con sus dos acciones visibles. */
+@media (max-width: 680px) {
+  .tabla-sistemas table,
+  .tabla-sistemas tbody,
+  .tabla-sistemas tr,
+  .tabla-sistemas td {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  .tabla-sistemas thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .tabla-sistemas tr {
+    margin-bottom: 14px;
+    padding: 12px;
+    border: 1px solid #d5e2eb;
+    border-radius: 12px;
+  }
+
+  .tabla-sistemas td {
+    border: none;
+    padding: 4px 0;
+  }
+
+  .tabla-sistemas td:nth-child(2)::before {
+    content: 'Solicitada el ';
+  }
+
+  .tabla-sistemas td .acciones {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}

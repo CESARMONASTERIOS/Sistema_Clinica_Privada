@@ -1,0 +1,78 @@
+# ==========================================
+# ARCHIVOS PERMITIDOS
+# ==========================================
+
+# Excluir inicialmente todos los archivos
+*
+
+# Permitir las carpetas necesarias del sistema
+!Backend/
+!Frontend/
+!despliegue/
+
+
+# ==========================================
+# DEPENDENCIAS
+# ==========================================
+
+# Docker instalará sus propias dependencias
+**/node_modules/
+
+# Excluir compilaciones anteriores
+**/dist/
+
+# Excluir archivos temporales de TypeScript
+**/*.tsbuildinfo
+
+
+# ==========================================
+# SEGURIDAD
+# ==========================================
+
+# Evitar copiar contraseñas y variables de entorno
+**/.env*
+
+# Excluir configuraciones privadas de npm
+**/.npmrc
+
+# Excluir certificados y claves privadas
+**/*.pem
+**/*.key
+
+
+# ==========================================
+# CONTROL DE VERSIONES
+# ==========================================
+
+# Excluir el historial de Git
+**/.git/
+
+# Excluir configuraciones del editor
+**/.vscode/
+
+
+# ==========================================
+# ARCHIVOS INNECESARIOS
+# ==========================================
+
+# Archivos de registro
+**/*.log
+
+# Archivos comprimidos
+**/*.zip
+
+# Copias de seguridad
+**/*.bak
+**/*.dump
+
+# Carpetas de respaldo
+**/respaldo*/
+
+# Resultados de pruebas
+**/coverage/
+
+# Buzones locales
+**/buzon/
+
+**/.env*
+.env*

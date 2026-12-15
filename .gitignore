@@ -1,0 +1,31 @@
+**/node_modules/
+**/dist/
+**/.env
+**/*.tsbuildinfo
+*.log
+
+# Variables privadas de Docker
+.env.contenedores
+
+# Variables privadas del servidor
+.env.nube
+
+# Variables de conexión a PostgreSQL
+Backend/.env
+
+# Archivos de respaldo
+*.bak
+*.dump
+
+# Certificados privados
+*.pem
+*.key
+
+# Secretos de la clínica
+**/.env
+.env.correo
+.env.contenedores
+.env.nube
+Aplicar_Recuperacion.cjs
+**/node_modules/
+**/dist/
