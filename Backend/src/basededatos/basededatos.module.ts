@@ -56,16 +56,36 @@ class CerrarPool implements OnApplicationShutdown {
     {
       provide: BASEDEDATOS,
       useFactory: () => {
-        const pool = new Pool({
-          host: process.env.DB_HOST || '127.0.0.1',
-          port: Number(process.env.DB_PORT || 5432),
-          database: process.env.DB_NAME || 'clinica_privada',
-          user: process.env.DB_USER || 'postgres',
-          password: process.env.DB_PASSWORD || '',
-          max: 10,
-          connectionTimeoutMillis: 8000,
-          options: '-c DateStyle=ISO,YMD',
-        });
+        // Obtenemos la dirección de conexión de Neon.
+const url = process.env.DATABASE_URL?.trim();
+
+// Comprobamos la configuración de Render.
+if (process.env.RENDER === 'true' && !url) {
+  throw new Error('Falta DATABASE_URL en Render. Revisa Environment.');
+}
+
+// Seleccionamos la conexión según el entorno.
+const conexion = url
+  ? {
+      // Conexión a Neon desde Render.
+      connectionString: url,
+    }
+  : {
+      // Conexión a PostgreSQL local y Docker.
+      host: process.env.DB_HOST || '127.0.0.1',
+      port: Number(process.env.DB_PORT || 5432),
+      database: process.env.DB_NAME || 'clinica_privada',
+      user: process.env.DB_USER || 'postgres',
+      password: process.env.DB_PASSWORD || '',
+      options: '-c DateStyle=ISO,YMD',
+    };
+
+// Creamos el grupo de conexiones.
+const pool = new Pool({
+  ...conexion,
+  max: 10,
+  connectionTimeoutMillis: 8000,
+});
         pool.on('error', (e) =>
           console.error('Conexión PostgreSQL inactiva interrumpida:', e.message),
         );
